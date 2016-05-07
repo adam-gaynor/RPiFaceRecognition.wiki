@@ -30,8 +30,18 @@ Technical Specifications for the Raspberry Pi 2 and NoIR camera. Obtained from (
 * CSi interface with 150mm ribbon cable
 * Weighs 2.4g (3.4g with ribbon cable)
 
-## How it All Works
+## Cost Breakdown
+* Raspberry Pi 2 $39.95
+* Raspberry Pi Noir Camera board $29.95
+* Total $69.90
 
+## How it All Works
+### Cascade Classifier XML File
+
+### Face Detector Class
+The facedetector.py class handles the detection of faces in a still image. It accepts a faceCascadePath which is a string indicating the file path to where the Cascade Classifier XML file resides. The detect() method accepts an image in Blue, Green, Red color array format, a scale factor variable, as well as a variable for the number of faces to detect in the image and a minimum size for all of the faces. When this data is input, the detect class returns a rectangle that OpenCV creates by drawing boundaries around the face in the image.
+
+### FaceRecognition Class
 
 
 
