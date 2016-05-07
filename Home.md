@@ -42,13 +42,14 @@ Technical Specifications for the Raspberry Pi 2 and NoIR camera. Obtained from (
 The facedetector.py class handles the detection of faces in a still image. It accepts a faceCascadePath which is a string indicating the file path to where the Cascade Classifier XML file resides. The detect() method accepts an image in Blue, Green, Red color array format, a scale factor variable, as well as a variable for the number of faces to detect in the image and a minimum size for all of the faces. When this data is input, the detect class returns a rectangle bounding box that OpenCV creates by drawing boundaries around the face in the image.
 
     [1]class FaceDetector:
-        def _init_(self, faceCascadePath):
-            self.faceCascade = cv2.CascadeClassifier(faceCascadePath)
-        def detect(self, image, scaleFactor = 1.1, minNeighbors = 5, minSize(30,30)):
-            rects = self.faceCascade.detectMultiScale(image, scaleFactor = scaleFactor, 
-                                                      minNeighbors = minNeighbors, minSize = minSize,
-                                                      flags = cv2.CASCADE_SCALE_IMAGE)
-            return rects
+    [2]    def _init_(self, faceCascadePath):
+    [3]       self.faceCascade = cv2.CascadeClassifier(faceCascadePath)
+    [4]    def detect(self, image, scaleFactor = 1.1, minNeighbors = 5, minSize(30,30)):
+    [5]        rects = self.faceCascade.detectMultiScale(image, scaleFactor = scaleFactor, 
+    [6]                                                  minNeighbors = minNeighbors, minSize = minSize,
+    [7]                                                  flags = cv2.CASCADE_SCALE_IMAGE)
+    [8]        return rects
+
 
 ### FaceRecognition Class
 
