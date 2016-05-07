@@ -50,7 +50,7 @@ The facedetector.py class handles the detection of faces in a still image. It ac
     [7]                                                  flags = cv2.CASCADE_SCALE_IMAGE)
     [8]        return rects
 
-
+The FaceDetector class makes use of OpenCv's built in haar cascade classifiers which are pre-trained algorithms supplied by the library to recognize faces. The classifier essentially works by 
 ### FaceRecognition Class
 
 
