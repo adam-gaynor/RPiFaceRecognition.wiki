@@ -55,44 +55,43 @@ The FaceDetector class makes use of OpenCv's built in haar cascade classifiers w
 ### FaceRecognition Class
 
 
-    from facedetector import FaceDetector
-    from picamera.array import PiRGBArray
-    from picamera import PiCamera
-    import imutils
-    import cv2
-    import time
-
-    #  DEFINE CONSTANTS FOR CAMERA ON RASPBERRY PI
-    framerate = 16
-    camera_warmup_time = 2.5
-
-
-    #  Set up Raspberry Pi 2 serial camera and let it warm up
-    camera = PiCamera()
-    camera.resolution = (640, 480)
-    camera.framerate = framerate
-    rawCapture = PiRGBArray(camera, size = (640, 480))
-    time.sleep(camera_warmup_time)
-
-    #  Instantiate FaceDetector object and pass it HarrCascade XML face classifier
-    fd = FaceDetector("haarcascade_frontalface_default.xml")
-
-    #  Begin Capturing frames from camera
-    for frame in camera.capture_continuous(rawCapture, format="bgr", use_video_port=True):
-        image = frame.array
-        image = imutils.resize(image, width = 300)
-        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-        faceRects = fd.detect(gray, scaleFactor = 1.1, minNeighbors = 5,
-                              minSize = (30, 30))
-        frameClone = image.copy()
-        for(fX, fY, fW, fH) in faceRects:
-            cv2.rectangle(frameClone, (fX, fY), (fX + fW, fY + fH),
-                         (0, 255, 0), 2)
-        
-        cv2.imshow("Face", frameClone)
-        if cv2.waitKey(1) & 0xFF == ord("q"):
-               break
+    [1]from facedetector import FaceDetector
+    [2]from picamera.array import PiRGBArray
+    [3]from picamera import PiCamera
+    [4]import imutils
+    [5]import cv2
+    [6]import time
     
-        rawCapture.truncate(0)
+    [7]#  DEFINE CONSTANTS FOR CAMERA ON RASPBERRY PI
+    [8]framerate = 16
+    [9]camera_warmup_time = 2.5
 
-## Added Value
+
+    [10]#  Set up Raspberry Pi 2 serial camera and let it warm up
+    [11]camera = PiCamera()
+    [12]camera.resolution = (640, 480)
+    [13]camera.framerate = framerate
+    [14]rawCapture = PiRGBArray(camera, size = (640, 480))
+    [15]time.sleep(camera_warmup_time)
+
+    [16]#  Instantiate FaceDetector object and pass it HarrCascade XML face classifier
+    [17]fd = FaceDetector("haarcascade_frontalface_default.xml")
+
+    [18]#  Begin Capturing frames from camera
+    [19]for frame in camera.capture_continuous(rawCapture, format="bgr", use_video_port=True):
+        [20]image = frame.array
+        [21]image = imutils.resize(image, width = 300)
+        [22]gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        [23]faceRects = fd.detect(gray, scaleFactor = 1.1, minNeighbors = 5,
+        [24]                      minSize = (30, 30))
+        [25]frameClone = image.copy()
+        [26]for(fX, fY, fW, fH) in faceRects:
+        [27]    cv2.rectangle(frameClone, (fX, fY), (fX + fW, fY + fH),
+        [28]                 (0, 255, 0), 2)
+        
+        [29]cv2.imshow("Face", frameClone)
+        [30]if cv2.waitKey(1) & 0xFF == ord("q"):
+        [31]       break
+    
+        [32]rawCapture.truncate(0)
+
