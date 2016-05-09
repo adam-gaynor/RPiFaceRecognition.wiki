@@ -37,7 +37,7 @@ Technical Specifications for the Raspberry Pi 2 and NoIR camera. Obtained from (
 
 ## How it All Works
 ### Cascade Classifier XML File
-
+This file came with the OpenCV library. It is supplied to the CascadeClassifier() method to "tell" it what to search for. In this case it searches for faces with a frontal view. Faces with a left/right/back side view could be searched for on a more powerful computer as well but this would require more looping and if statements and is beyond the processing power of the Raspberry Pi.
 ### Face Detector Class
 The facedetector.py class handles the detection of faces in a still image. It accepts a faceCascadePath which is a string indicating the file path to where the Cascade Classifier XML file resides. The detect() method accepts an image in Blue, Green, Red color array format, a scale factor variable, as well as a variable for the number of faces to detect in the image and a minimum size for all of the faces. When this data is input, the detect class returns a rectangle bounding box that OpenCV creates by drawing boundaries around the face in the image.
 
