@@ -95,3 +95,5 @@ The LiveDetection class makes use of the FaceDetector, OpenCV, and several other
     
         [32]rawCapture.truncate(0)
 
+Lines 1-6 handle importing required Python and C libraries including: the facedetector program from earlier, time, PiCamera, PiRGBArray, and imutils. Lines 8-15 handle setting up the Pi's camera, setting a frame rate[8,13], warm up time[9,15], loading the camera into memory and creating a handle[11], setting resolution[12], and creating a handle to the raw capture data[14]. The FaceDetector is loaded into memory on line[17] and the camera begins looping through each frame continuously capturing images via for loop in lines[19-31]. 
+
